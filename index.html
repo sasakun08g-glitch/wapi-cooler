@@ -59,9 +59,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px
 </style>
 <header class="band hero" id="top"><div class="wrap hgrid">
   <div>
-    <ul class="tags"><li>ขนาดใหญ่ 140 ลิตร</li><li>ส่งถึงหน้างาน</li><li>เปิดทุกวัน 06:00–22:00</li></ul>
+    <ul class="tags"><li>ขนาดใหญ่ 140 ลิตร</li><li>ส่งถึงหน้างาน</li><li>มีปลั๊กพ่วงให้</li><li>เปิดทุกวัน 06:00–22:00</li></ul>
     <h1>งานร้อนแค่ไหน แขกก็นั่งเย็นสบาย</h1>
-    <p>บริการให้เช่าพัดลมไอเย็นสำหรับงานบวช งานแต่ง งานศพ งานบุญ และงานเลี้ยง ในอำเภอวาปีปทุม จังหวัดมหาสารคาม และพื้นที่ใกล้เคียง</p>
+    <p>เย็นสบายตลอดงาน และเพิ่มความหรูให้งานของคุณ ด้วยพัดลมไอเย็นเครื่องใหญ่ สำหรับงานบวช งานแต่ง งานบุญ งานเลี้ยง ในอำเภอวาปีปทุม จังหวัดมหาสารคาม และพื้นที่ใกล้เคียง</p>
     <div class="cta">
       <a class="btn b1" href="tel:0989317573">โทร 098 931 7573</a>
       <a class="btn b2" href="https://m.me/61591976587180">ทักแชทเพจ</a>
@@ -73,6 +73,21 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px
     <img src="img/four.jpg" width="1300" height="640" alt="พัดลมไอเย็น MEIER ME-888 ขนาด 140 ลิตร ทั้ง 4 เครื่อง">
   </figure>
 </div></header>
+
+<style>
+.perks{background:var(--ice);border-bottom:1px solid var(--line)}
+.pgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,32px)}
+.pk{display:flex;gap:14px;align-items:flex-start}
+.pk i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--blue);color:#fff;font:normal 700 22px Kanit,sans-serif}
+.pk b{display:block;font:600 20px Kanit,sans-serif;line-height:1.3}.pk span{color:var(--soft);font-size:16px}
+@media(max-width:760px){.pgrid3{grid-template-columns:1fr}}
+</style>
+<section class="band perks" aria-label="จุดเด่น"><div class="wrap pgrid3">
+  <div class="pk"><i>❄</i><div><b>เย็นสบายตลอดงาน</b><span>แขกนั่งได้นาน ไม่ร้อน ไม่อึดอัด แม้งานกลางวันแดดจัด</span></div></div>
+  <div class="pk"><i>✦</i><div><b>งานดูหรู ดูมีระดับ</b><span>เครื่องใหญ่ สีขาวสะอาดตา ตั้งในงานแล้วดูดี เจ้าภาพได้หน้า</span></div></div>
+  <div class="pk"><i>✓</i><div><b>ครบ จบ ไม่ต้องเตรียมอะไร</b><span>ส่ง ติดตั้ง เติมน้ำ มีปลั๊กพ่วงให้ เก็บคืนเมื่อจบงาน</span></div></div>
+</div></section>
+
 
 <style>
 .pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -148,6 +163,7 @@ td{padding:10px 0;border-top:1px solid var(--line)}td:last-child{text-align:righ
     <div class="s"><svg viewBox="0 0 40 40"><path d="M20 4c6 9 11 15 11 22a11 11 0 0 1-22 0c0-7 5-13 11-22z" fill="#4db3ff"/><path d="M15 26a5 5 0 0 0 5 5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3>เติมน้ำพร้อมใช้</h3><p>เปิดสวิตช์ได้ทันที ไม่ต้องเตรียมอะไรเพิ่ม</p></div>
     <div class="s"><svg viewBox="0 0 40 40"><rect x="8" y="4" width="24" height="32" rx="4" fill="#e6f4ff" stroke="#0a5fae" stroke-width="2"/><rect x="12" y="8" width="16" height="12" fill="#4d86bd"/><circle cx="15" cy="27" r="2.5" fill="#2ecc71"/></svg><h3>เครื่องใหญ่ 140 ลิตร</h3><p>เติมน้ำเต็มถังครั้งเดียว เปิดไอเย็นได้ราว 8–10 ชั่วโมง (ขึ้นกับแรงลมและอากาศ) เหมาะกับเต็นท์และงานกลางแจ้ง</p></div>
     <div class="s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#ff8a1f"/><path d="M12 20l6 6 10-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>สาธิตวิธีใช้</h3><p>สอนเปิด ปรับแรงลม และเติมน้ำ ให้เจ้าภาพที่หน้างาน</p></div>
+    <div class="s"><svg viewBox="0 0 40 40"><rect x="4" y="16" width="32" height="12" rx="4" fill="#0a5fae"/><circle cx="12" cy="22" r="2.5" fill="#fff"/><circle cx="20" cy="22" r="2.5" fill="#fff"/><circle cx="28" cy="22" r="2.5" fill="#fff"/><path d="M36 22h2v-10" stroke="#ff8a1f" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3>มีปลั๊กพ่วงให้พร้อม</h3><p>เตรียมปลั๊กพ่วงไปให้ทุกงาน เจ้าภาพไม่ต้องหาสำรองเอง</p></div>
   </div>
   <h3 class="evh">เหมาะกับงาน</h3>
   <ul class="ev" aria-label="งานที่เหมาะ"><li>งานบวช</li><li>งานแต่ง</li><li>งานศพ</li><li>งานบุญ</li><li>กฐิน / ผ้าป่า</li><li>บุญผะเหวด</li><li>บุญบั้งไฟ</li><li>สงกรานต์</li><li>งานประเพณี / งานประจำปี</li><li>ขึ้นบ้านใหม่</li><li>งานเลี้ยงเกษียณ</li><li>งานเลี้ยงฉลอง / วันเกิด</li><li>งานเลี้ยงรุ่น</li><li>กีฬาสี / รับปริญญา</li><li>ประชุม / อบรม</li><li>แข่งกีฬา</li><li>คอนเสิร์ต / หมอลำ</li><li>ตลาดนัด / งานออกร้าน</li><li>งานกลางแจ้งทุกประเภท</li></ul>
