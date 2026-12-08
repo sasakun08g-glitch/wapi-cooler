@@ -277,7 +277,16 @@ footer{background:#041427;color:#8fb0d1;font-size:14px;text-align:center;padding
 </div></section>
 <footer>บริการให้เช่าพัดลมไอเย็น วาปีปทุม มหาสารคาม</footer>
 <script>{const g=document.getElementById('gal');const go=d=>g.scrollBy({left:d*(g.clientWidth+14),behavior:'smooth'});
-document.getElementById('gp').addEventListener('click',()=>go(-1));document.getElementById('gn').addEventListener('click',()=>go(1));
+const step=()=>{const f=g.querySelector('figure');return f?f.getBoundingClientRect().width+14:300};
+let hold=false,idle=0;
+const pause=()=>{hold=true;clearTimeout(idle)};const resume=()=>{clearTimeout(idle);idle=setTimeout(()=>hold=false,4000)};
+g.addEventListener('mouseenter',pause);g.addEventListener('mouseleave',resume);
+g.addEventListener('touchstart',pause,{passive:true});g.addEventListener('touchend',resume,{passive:true});
+g.addEventListener('focusin',pause);g.addEventListener('focusout',resume);
+const auto=()=>{if(hold||document.hidden)return;const end=g.scrollLeft+g.clientWidth>=g.scrollWidth-4;
+  if(end)g.scrollTo({left:0,behavior:'smooth'});else g.scrollBy({left:step(),behavior:'smooth'})};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(auto,3500);
+document.getElementById('gp').addEventListener('click',()=>{go(-1);pause();resume()});document.getElementById('gn').addEventListener('click',()=>{go(1);pause();resume()});
 g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 const v=g.querySelector('video[autoplay]');if(v&&matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.controls=true;v.pause()}}</script>
 </body>
