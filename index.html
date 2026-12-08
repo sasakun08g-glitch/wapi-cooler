@@ -168,28 +168,49 @@ td{padding:10px 0;border-top:1px solid var(--line)}td:last-child{text-align:righ
 </div></section>
 
 <style>
-.agrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.map{width:100%;height:auto;display:block}
-.alist{margin:18px 0 0;padding-left:1.2em}.alist li{margin:4px 0}
-@media(max-width:760px){.agrid{grid-template-columns:1fr}}
+#area{background:linear-gradient(160deg,var(--blue) 0%,var(--blue2) 100%);color:#fff}
+#area h2{color:#fff}#area p{color:#d9ecff!important}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.radar{max-width:440px;width:100%;margin:0 auto}.radar svg{width:100%;height:auto;display:block}
+.sw{transform-origin:200px 200px;animation:spin 6s linear infinite}
+.orbit{transform-origin:200px 200px;animation:spin 14s linear infinite}
+.pulse{transform-origin:200px 200px;animation:pulse 2.6s ease-out infinite}.p2{animation-delay:1.3s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(4.4);opacity:0}}
+.zones{display:grid;gap:12px;margin-top:22px}
+.z{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px 18px}
+.z1{background:#fff;color:#0c1a2b;border-color:#fff}
+.zn{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.18);font:700 20px Kanit,sans-serif}
+.z1 .zn{background:var(--sun);color:#1a0e00}
+.z b{display:block;font:600 19px Kanit,sans-serif}.z small{font-size:15px;opacity:.8}
+@media(max-width:760px){.agrid{grid-template-columns:1fr}.radar{max-width:320px}}
 </style>
 <section class="band" id="area"><div class="wrap agrid">
-  <svg class="map" viewBox="0 0 400 300" role="img" aria-label="แผนภาพพื้นที่ให้บริการรอบอำเภอวาปีปทุม">
-    <circle cx="200" cy="150" r="140" fill="#ff8a1f" opacity=".12"/>
-    <circle cx="200" cy="150" r="90" fill="#0a5fae" opacity=".16"/>
-    <circle cx="200" cy="150" r="44" fill="#0a5fae"/>
-    <text x="200" y="146" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-size="17" font-weight="600">วาปีปทุม</text>
-    <text x="200" y="166" text-anchor="middle" fill="#d9ecff" font-family="Sarabun,sans-serif" font-size="13">ส่งประจำ</text>
-    <text x="200" y="40" text-anchor="middle" fill="currentColor" font-family="Sarabun,sans-serif" font-size="14">อำเภอและจังหวัดใกล้เคียง</text>
-    <text x="200" y="88" text-anchor="middle" fill="currentColor" font-family="Sarabun,sans-serif" font-size="14">ทั่วจังหวัดมหาสารคาม</text>
-  </svg>
+  <div class="radar" aria-label="แผนภาพพื้นที่ให้บริการรอบอำเภอวาปีปทุม" role="img">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4db3ff" stop-opacity=".35"/><stop offset="1" stop-color="#0a5fae" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7cd0ff" stop-opacity="0"/><stop offset="1" stop-color="#7cd0ff" stop-opacity=".45"/></linearGradient>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#rg)"/>
+      <circle cx="200" cy="200" r="185" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="4 8"/>
+      <circle cx="200" cy="200" r="128" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 8"/>
+      <circle cx="200" cy="200" r="70" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2"/>
+      <g class="sw"><path d="M200 200 L385 200 A185 185 0 0 0 330 69 Z" fill="url(#sweep)"/></g>
+      <circle class="pulse" cx="200" cy="200" r="40" fill="none" stroke="#ff8a1f" stroke-width="3"/>
+      <circle class="pulse p2" cx="200" cy="200" r="40" fill="none" stroke="#ff8a1f" stroke-width="3"/>
+      <g class="orbit"><g transform="translate(200 72)"><rect x="-22" y="-14" width="30" height="20" rx="4" fill="#ff8a1f"/><path d="M8 -8h10l6 7v7H8z" fill="#ffb35c"/><circle cx="-12" cy="8" r="5" fill="#0c1a2b"/><circle cx="16" cy="8" r="5" fill="#0c1a2b"/></g></g>
+      <g transform="translate(200 188)"><path d="M0 -46c-17 0 -30 13 -30 30c0 22 30 50 30 50s30 -28 30 -50c0 -17 -13 -30 -30 -30z" fill="#ff8a1f"/><circle cx="0" cy="-16" r="12" fill="#fff"/></g>
+      <rect x="138" y="248" width="124" height="38" rx="19" fill="#fff"/><text x="200" y="274" text-anchor="middle" fill="#0a4c8c" font-family="Kanit,sans-serif" font-size="21" font-weight="600">วาปีปทุม</text>
+    </svg>
+  </div>
   <div>
     <h2>พื้นที่ให้บริการ</h2>
-    <ul class="alist">
-      <li><b>อำเภอวาปีปทุม</b> พื้นที่ประจำ</li>
-      <li><b>อำเภออื่นในจังหวัดมหาสารคาม</b> ไปส่งได้ สอบถามค่าส่ง</li>
-      <li><b>จังหวัดใกล้เคียง</b> ทักมาเช็กคิวและค่าส่งได้</li>
-    </ul>
+    <div class="zones">
+      <div class="z z1"><span class="zn">1</span><div><b>อำเภอวาปีปทุม</b><small>พื้นที่ประจำ ส่งถึงไว</small></div></div>
+      <div class="z"><span class="zn">2</span><div><b>ทั่วจังหวัดมหาสารคาม</b><small>ไปส่งได้ สอบถามค่าส่ง</small></div></div>
+      <div class="z"><span class="zn">3</span><div><b>จังหวัดใกล้เคียง</b><small>ทักมาเช็กคิวและค่าส่ง</small></div></div>
+    </div>
     <p style="margin-top:14px"><a class="btn b1" href="https://share.google/rUPHhqPakUIyzetbh">ดูร้านบน Google Maps</a></p>
     <p style="color:var(--soft);margin-top:14px">ช่วงงานบุญและสงกรานต์คิวเต็มเร็ว แนะนำให้จองล่วงหน้า</p>
   </div>
