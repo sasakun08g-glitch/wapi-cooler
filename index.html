@@ -103,15 +103,17 @@ td{padding:10px 0;border-top:1px solid var(--line)}td:last-child{text-align:righ
 </div></section>
 
 <style>
-.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:24px;scrollbar-width:thin}
-.gal figure{flex:0 0 auto;scroll-snap-align:start;margin:0;height:clamp(260px,40vw,420px)}
-.gal img,.gal video{height:100%;width:auto;display:block;border-radius:18px;background:var(--ice)}
-.gal figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.gal{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding-bottom:4px;margin-top:24px;scrollbar-width:none;outline:none}
+.gal::-webkit-scrollbar{display:none}
+.gal:focus-visible{box-shadow:0 0 0 3px var(--sun);border-radius:18px}
+.gal figure{flex:0 0 calc((100% - 28px) / 3);scroll-snap-align:start;margin:0}
+.gal img,.gal video{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;display:block;border-radius:18px;background:var(--ice)}
+.gal figcaption{font-size:14px;color:var(--soft);margin-top:8px;padding-left:4px;height:22px;white-space:nowrap}
 .ghead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
 .arr{display:flex;gap:8px}.arr button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
 .arr button:focus-visible{outline:3px solid var(--sun)}
 .gal figure{min-height:0}
-@media(max-width:600px){.gal figure{height:300px}}
+@media(max-width:760px){.gal figure{flex-basis:calc((100% - 14px) / 2)}}@media(max-width:480px){.gal figure{flex-basis:85%}}
 </style>
 <section class="band" id="work"><div class="wrap">
   <div class="ghead"><h2>ภาพจากงานจริง</h2><div class="arr"><button type="button" id="gp" aria-label="รูปก่อนหน้า">‹</button><button type="button" id="gn" aria-label="รูปถัดไป">›</button></div></div>
@@ -235,7 +237,7 @@ footer{background:#041427;color:#8fb0d1;font-size:14px;text-align:center;padding
   </div>
 </div></section>
 <footer>บริการให้เช่าพัดลมไอเย็น วาปีปทุม มหาสารคาม</footer>
-<script>{const g=document.getElementById('gal');const go=d=>g.scrollBy({left:d*g.clientWidth*0.8,behavior:'smooth'});
+<script>{const g=document.getElementById('gal');const go=d=>g.scrollBy({left:d*(g.clientWidth+14),behavior:'smooth'});
 document.getElementById('gp').addEventListener('click',()=>go(-1));document.getElementById('gn').addEventListener('click',()=>go(1));
 g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 const v=g.querySelector('video[autoplay]');if(v&&matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.controls=true;v.pause()}}</script>
