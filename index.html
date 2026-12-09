@@ -231,9 +231,9 @@ td{padding:10px 0;border-top:1px solid var(--line)}td:last-child{text-align:righ
 #area{background:linear-gradient(160deg,var(--blue) 0%,var(--blue2) 100%);color:#fff}
 #area h2{color:#fff}#area p{color:#d9ecff!important}
 .agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.radar{position:relative;max-width:460px;width:100%;margin:0 auto;aspect-ratio:1;border-radius:32px;overflow:hidden;background:#cfe3f5;box-shadow:0 20px 44px rgba(0,20,50,.35);border:4px solid rgba(255,255,255,.85)}
-.rmap{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);border:0;pointer-events:none}
-.rtint{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,0) 45%,rgba(10,76,140,.28) 100%)}
+.radar{position:relative;max-width:460px;width:100%;margin:0 auto;aspect-ratio:1;border-radius:32px;overflow:hidden;background:#cfe3f5;box-shadow:0 20px 44px rgba(0,20,50,.35)}
+.rmap{position:absolute;top:-300px;left:-300px;width:calc(100% + 600px);height:calc(100% + 600px);border:0;pointer-events:none;filter:saturate(.75) contrast(.95)}
+.rtint{position:absolute;inset:0;background:radial-gradient(circle,rgba(10,95,174,.04) 30%,rgba(10,76,140,.32) 100%)}
 .radar svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sw{transform-origin:200px 200px;animation:spin 6s linear infinite}
 .orbit{transform-origin:200px 200px;animation:spin 14s linear infinite}
@@ -250,20 +250,20 @@ td{padding:10px 0;border-top:1px solid var(--line)}td:last-child{text-align:righ
 </style>
 <section class="band" id="area"><div class="wrap agrid">
   <div class="radar" aria-label="แผนที่พื้นที่ให้บริการรอบอำเภอวาปีปทุม" role="img">
-    <iframe class="rmap" title="แผนที่อำเภอวาปีปทุม" src="https://www.google.com/maps?q=%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B8%A7%E0%B8%B2%E0%B8%9B%E0%B8%B5%E0%B8%9B%E0%B8%97%E0%B8%B8%E0%B8%A1+%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B8%B2%E0%B8%A1&amp;z=10&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1" aria-hidden="true"></iframe>
+    <iframe class="rmap" title="แผนที่อำเภอวาปีปทุม" src="https://www.google.com/maps?q=%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B8%A7%E0%B8%B2%E0%B8%9B%E0%B8%B5%E0%B8%9B%E0%B8%97%E0%B8%B8%E0%B8%A1+%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B8%B2%E0%B8%A1&amp;z=11&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1" aria-hidden="true"></iframe>
     <div class="rtint" aria-hidden="true"></div>
     <svg viewBox="0 0 400 400" aria-hidden="true">
       <defs>
         <radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4db3ff" stop-opacity=".35"/><stop offset="1" stop-color="#0a5fae" stop-opacity="0"/></radialGradient>
         <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7cd0ff" stop-opacity="0"/><stop offset="1" stop-color="#7cd0ff" stop-opacity=".45"/></linearGradient>
       </defs>
-      <circle cx="200" cy="200" r="190" fill="url(#rg)" opacity=".3"/>
-      <circle cx="200" cy="200" r="185" fill="none" stroke="#0a4c8c" stroke-opacity=".75" stroke-width="3" stroke-dasharray="6 8"/>
-      <circle cx="200" cy="200" r="128" fill="none" stroke="#0a4c8c" stroke-opacity=".8" stroke-width="3" stroke-dasharray="6 8"/>
-      <circle cx="200" cy="200" r="70" fill="#0a5fae" fill-opacity=".12" stroke="#0a4c8c" stroke-opacity=".85" stroke-width="3"/>
-      <g class="sw"><path d="M200 200 L385 200 A185 185 0 0 0 330 69 Z" fill="url(#sweep)"/></g>
-      <circle class="pulse" cx="200" cy="200" r="40" fill="none" stroke="#ff8a1f" stroke-width="3"/>
-      <circle class="pulse p2" cx="200" cy="200" r="40" fill="none" stroke="#ff8a1f" stroke-width="3"/>
+      
+      <circle cx="200" cy="200" r="185" fill="none" stroke="#0a4c8c" stroke-opacity=".55" stroke-width="2" stroke-dasharray="3 7"/>
+      <circle cx="200" cy="200" r="128" fill="none" stroke="#0a4c8c" stroke-opacity=".7" stroke-width="2.5" stroke-dasharray="3 7"/>
+      
+      
+      <circle class="pulse" cx="200" cy="200" r="40" fill="none" stroke="#ff8a1f" stroke-width="2"/>
+      <circle class="pulse p2" cx="200" cy="200" r="40" fill="none" stroke="#ff8a1f" stroke-width="2"/>
       <g class="orbit"><g transform="translate(200 72)"><rect x="-22" y="-14" width="30" height="20" rx="4" fill="#ff8a1f"/><path d="M8 -8h10l6 7v7H8z" fill="#ffb35c"/><circle cx="-12" cy="8" r="5" fill="#0c1a2b"/><circle cx="16" cy="8" r="5" fill="#0c1a2b"/></g></g>
       <g transform="translate(200 188)"><path d="M0 -46c-17 0 -30 13 -30 30c0 22 30 50 30 50s30 -28 30 -50c0 -17 -13 -30 -30 -30z" fill="#ff8a1f"/><circle cx="0" cy="-16" r="12" fill="#fff"/></g>
       <rect x="138" y="248" width="124" height="38" rx="19" fill="#fff"/><text x="200" y="274" text-anchor="middle" fill="#0a4c8c" font-family="Kanit,sans-serif" font-size="21" font-weight="600">วาปีปทุม</text>
