@@ -70,8 +70,10 @@ nav .links{margin-left:auto}
 .b1{background:var(--sun);color:#1a0e00}.bl{background:#06c755;color:#fff}.bl .li{width:20px;height:20px}.b2{background:#fff;color:#0a4c8c}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;padding:0;list-style:none}
 .tags li{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 14px;font-size:15px}
-.hfig{position:relative;margin:0;padding:8px 0 0;display:grid;place-items:end center}
-.hfig img{position:relative;width:min(100%,640px);height:auto;border-radius:22px;box-shadow:0 20px 40px rgba(0,20,50,.35);margin-bottom:clamp(28px,5vw,64px)}
+.hfig{position:relative;margin:0;padding:8px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.hfig img{position:relative;width:min(100%,640px);height:auto;border-radius:22px;box-shadow:0 20px 40px rgba(0,20,50,.35)}
+.hfig .glow{display:none}
+.hfig .tags{position:relative;justify-content:center;margin:18px 0 clamp(28px,5vw,64px)}
 .glow{position:absolute;inset:0;width:100%;height:100%}.wind{display:none}
 @media(max-width:760px){.hgrid{grid-template-columns:1fr}.cta{margin-bottom:8px}}
 .mist{animation:drift 3.5s ease-in-out infinite}.mist:nth-child(2){animation-delay:.8s}.mist:nth-child(3){animation-delay:1.6s}
@@ -79,7 +81,6 @@ nav .links{margin-left:auto}
 </style>
 <header class="band hero" id="top"><div class="wrap hgrid">
   <div>
-    <ul class="tags"><li>ถังน้ำขนาด 140 ลิตร</li><li>บริการจัดส่งถึงสถานที่จัดงาน</li><li>เปิดให้บริการทุกวัน 06:00–22:00 น.</li></ul>
     <h1><span class="nw">อากาศร้อนเพียงใด</span> <span class="nw">ผู้ร่วมงานก็เย็นสบาย</span></h1>
     <p>บริการให้เช่าพัดลมไอเย็นขนาดใหญ่ ช่วยให้ผู้ร่วมงานเย็นสบายตลอดงาน และเสริมบรรยากาศให้งานดูมีระดับ เหมาะสำหรับงานบวช งานแต่งงาน งานบุญ และงานเลี้ยง ในอำเภอวาปีปทุม จังหวัดมหาสารคาม และพื้นที่ใกล้เคียง</p>
     <div class="cta">
@@ -91,6 +92,7 @@ nav .links{margin-left:auto}
     <svg class="glow" viewBox="0 0 400 300" aria-hidden="true"><circle cx="330" cy="60" r="44" fill="#ff8a1f" opacity=".9"/><circle cx="200" cy="170" r="150" fill="#fff" opacity=".08"/></svg>
     <svg class="wind" viewBox="0 0 120 200" aria-hidden="true"><g fill="none" stroke="#bfe6ff" stroke-width="6" stroke-linecap="round"><path class="mist" d="M10 50 q20 -12 40 0 t40 0"/><path class="mist" d="M10 100 q20 -12 40 0 t40 0"/><path class="mist" d="M10 150 q20 -12 40 0 t40 0"/></g></svg>
     <img src="img/four.jpg" width="1300" height="640" alt="พัดลมไอเย็น MEIER ME-888 ขนาด 140 ลิตร ทั้ง 4 เครื่อง">
+    <ul class="tags"><li>ถังน้ำขนาด 140 ลิตร</li><li>บริการจัดส่งถึงสถานที่จัดงาน</li><li>เปิดให้บริการทุกวัน 06:00–22:00 น.</li></ul>
   </figure>
 </div></header>
 
