@@ -24,6 +24,20 @@ a{color:inherit}.btn{display:inline-flex;align-items:center;gap:8px;min-height:4
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* theme: ฟ้าอ่อนกลางหน้า */
+/*LIGHT-BAND*/
+.LB{color:#0c1a2b!important}
+.LB :is(h1,h2,h3,h4,p,b,strong,li,small,label,.td,.tk,span):not(.btn *):not(.btn):not(.chip):not(.tn):not(.tn *){color:#0c1a2b}
+.LB :is(p,.td,small,li){color:#3d5168!important}
+.LB .tk{color:#e07000!important}
+.LB h1,.LB h2{color:#0b3f78!important}
+.LB.howto .ts:not(:last-child):before{background:#b9d8f3}
+.LB.howto .tn{background:#1580e6;color:#fff}
+#area.LB p{color:#3d5168!important}
+.LB .tags li{background:#fff;border:1px solid #cfe3f6;color:#0b3f78!important}
+#area,.howto{background:#eaf6ff!important}
+.contact .views{margin:18px 0 0;background:rgba(255,255,255,.14)}
 </style>
 </head>
 <body>
@@ -324,7 +338,7 @@ footer{background:#041427;color:#8fb0d1;font-size:14px;text-align:center;padding
     </div></div>
   <p class="wnote">*ระยะโดยประมาณ ขึ้นอยู่กับสภาพพื้นที่และทิศทางลม</p>
 </div></div></section>
-<section class="band" id="area"><div class="wrap agrid">
+<section class="band LB" id="area"><div class="wrap agrid">
   <div class="radar" id="radar" aria-label="แผนที่พื้นที่ให้บริการรอบอำเภอวาปีปทุม">
     <iframe class="rmap" title="แผนที่อำเภอวาปีปทุม" src="https://www.google.com/maps?q=%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B8%A7%E0%B8%B2%E0%B8%9B%E0%B8%B5%E0%B8%9B%E0%B8%97%E0%B8%B8%E0%B8%A1+%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B8%B2%E0%B8%A1&amp;z=11&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" ></iframe>
     <div class="rtint" aria-hidden="true"></div>
@@ -415,7 +429,7 @@ footer{background:#041427;color:#8fb0d1;font-size:14px;text-align:center;padding
 .fb2{border:1.5px solid #8fb6ea;color:#1877f2;background:var(--bg)}
 @media(max-width:760px){.fb{flex-wrap:wrap;padding:20px}.fbt{flex-basis:calc(100% - 90px)}.fbb{flex-basis:100%;flex-direction:column}.fbb .btn{justify-content:center}}
 </style>
-<section class="band howto" id="howto"><div class="wrap hgrid2">
+<section class="band howto LB" id="howto"><div class="wrap hgrid2">
   <div>
     <h2>วิธีใช้งาน</h2>
     <p>แนะนำให้รับชมวิดีโอก่อนวันงาน เพื่อความสะดวกในการใช้งาน</p>
@@ -474,6 +488,7 @@ footer{background:#041427;color:#8fb0d1;font-size:14px;text-align:center;padding
   <div>
     <h2>ติดต่อสอบถาม</h2>
     <p>เปิดให้บริการทุกวัน เวลา 06:00–22:00 น.<br>บ้านศรีเจริญ ต.โคกสีทองหลาง อ.วาปีปทุม จ.มหาสารคาม</p>
+    <p class="views" id="views" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.1 1.5 12c1.2 2.9 5 7 10.5 7s9.3-4.1 10.5-7C21.3 9.1 17.5 5 12 5zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" fill="currentColor"/></svg><span>ยอดเข้าชมเว็บไซต์</span> <b id="vc"></b></p>
   </div>
   <div class="rows">
     <div class="row"><div><small>โทร (เบอร์หลัก)</small><strong>098 931 7573</strong></div><a class="btn b1" href="tel:0989317573">โทร</a></div>
@@ -482,7 +497,7 @@ footer{background:#041427;color:#8fb0d1;font-size:14px;text-align:center;padding
     <div class="row"><div><small>Google Maps</small><strong>ดูที่ตั้งร้าน</strong></div><a class="btn b2" id="maplink" href="https://share.google/rUPHhqPakUIyzetbh">เปิดแผนที่</a></div>
   </div>
 </div></section>
-<footer><p class="views" id="views" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.1 1.5 12c1.2 2.9 5 7 10.5 7s9.3-4.1 10.5-7C21.3 9.1 17.5 5 12 5zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" fill="currentColor"/></svg><span>ยอดเข้าชมเว็บไซต์</span> <b id="vc"></b></p>บริการให้เช่าพัดลมไอเย็น วาปีปทุม มหาสารคาม</footer>
+<footer>บริการให้เช่าพัดลมไอเย็น วาปีปทุม มหาสารคาม</footer>
 <script>{const g=document.getElementById('gal');const go=d=>g.scrollBy({left:d*(g.clientWidth+14),behavior:'smooth'});
 const step=()=>{const f=g.querySelector('figure');return f?f.getBoundingClientRect().width+14:300};
 let hold=false,idle=0;
